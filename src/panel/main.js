@@ -60,6 +60,7 @@ class Panel {
     // A wheel or drag asks again after a page that failed.
     this.list.el.addEventListener("wheel", () => { this.pageFailed = false; }, { passive: true });
 
+    orca.plugin.on("panel.ask", () => request("panel.here").catch(() => {})); // ⌘G: is the graph on screen?
     orca.plugin.on("repo.changed", ({ root }) => { if (root === this.root) this.refresh(); });
     orca.plugin.on("action.started", ({ root, label }) => { this.busy.set(root, label); this.draw(); });
     orca.plugin.on("action.done", (e) => this.done(e));

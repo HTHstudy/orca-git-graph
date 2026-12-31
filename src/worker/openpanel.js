@@ -1,4 +1,4 @@
-// The "Open Git Graph" command. Orca has no call that shows a plugin's own panel; its command
+// The "Open Git Graph" command: shows the panel, or closes the sidebar when it shows already. Orca has no call that shows a plugin's own panel; its command
 // line does, so the command runs `orca plugin open`.
 import { execFile } from "node:child_process";
 import { existsSync } from "node:fs";
@@ -37,4 +37,35 @@ export async function openPanel({ cli = orcaCli(), order = keys(), run = start }
     problem ??= p;
   }
   throw fail("action_failed", `Couldn't open Graph: ${problem}`);
+}
+
+/** How long an open panel may take to answer. Most of it is only waited out when it is closed. */
+const ANSWER = 200;
+
+/**
+ * Orca doesn't tell whether a panel shows, but it closes the page of a hidden one: a page that
+ * answers is on screen.
+ */
+export class PanelToggle {
+  constructor(orca, open = openPanel) { this.orca = orca; this.open = open; this.heard = null; this.running = null; }
+
+  /** The panel's answer. */
+  here() { this.heard?.(true); }
+
+  shows() {
+    return new Promise((done) => {
+      const timer = setTimeout(() => done(false), ANSWER);
+      this.heard = () => { clearTimeout(timer); done(true); };
+      this.orca.panels.post("panel.ask", {}); // to every open page; only the graph's answers
+    }).finally(() => { this.heard = null; });
+  }
+
+  /** A second press while one is under way joins it. */
+  press() {
+    this.running ??= (async () => {
+      if (await this.shows()) await this.orca.host.call("commands.run", { action: "sidebar.right.toggle" });
+      else await this.open();
+    })().finally(() => { this.running = null; });
+    return this.running;
+  }
 }

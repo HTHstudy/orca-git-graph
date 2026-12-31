@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { keys, openPanel, orcaCli } from "../src/worker/openpanel.js";
+import { keys, openPanel, orcaCli, PanelToggle } from "../src/worker/openpanel.js";
 
 const manifest = JSON.parse(readFileSync(new URL("../orca-plugin.json", import.meta.url), "utf8"));
 
@@ -21,4 +21,16 @@ test("opens this plugin's panel, under the name it is loaded with", async () => 
   await openPanel({ cli: "orca", order: keys(true), run: async (_c, a) => { ran.push(a[2]); return ran.length === 1 ? "unknown plugin" : null; } });
   assert.deepEqual(ran, ["local.git-graph", "hthstudy.git-graph"]);
   await assert.rejects(openPanel({ cli: "orca", run: async () => "Orca is not running" }), /Couldn't open Graph: Orca is not running/);
+});
+
+test("the command closes the sidebar when the panel answers, and opens the panel when it doesn't", async () => {
+  const did = []; let visible = true;
+  const t = new PanelToggle({
+    panels: { post: (...a) => { assert.deepEqual(a, ["panel.ask", {}]); if (visible) setTimeout(() => t.here(), 5); } },
+    host: { call: async (m, p) => { did.push(`${m} ${p.action}`); } },
+  }, async () => { did.push("open"); });
+  await t.press(); assert.deepEqual(did.splice(0), ["commands.run sidebar.right.toggle"]);
+  visible = false; await t.press(); assert.deepEqual(did.splice(0), ["open"]);
+  t.here(); // a late answer does nothing
+  await Promise.all([t.press(), t.press()]); assert.deepEqual(did, ["open"]);
 });
