@@ -24,7 +24,7 @@ const streams = new Set(), handlers = new Map(), storage = new Map(), calls = []
 const send = (event, payload) => { for (const s of streams) s.write(`data: ${JSON.stringify({ event, payload })}\n\n`); };
 
 activate({
-  log: console.log,
+  log: console.log, commands: { register() {} },
   host: { async call(method, params) {
     if (method !== "workspace.list" && method !== "workspace.readContext") calls.push({ method, params });
     if (method === "workspace.list") return { workspaces, truncated: false };

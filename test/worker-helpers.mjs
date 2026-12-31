@@ -15,6 +15,7 @@ export function worker(workspaces, focus = workspaces[0]) {
   const state = { context: focus && { workspaceId: focus.id, displayName: focus.name ?? focus.id, branch: focus.branch ?? "main", terminals: [] } };
   const orca = {
     log() {},
+    commands: { register() {} },
     host: { async call(method, params) {
       strict(params, "params");
       calls.push({ method, params });

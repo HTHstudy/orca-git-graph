@@ -11,6 +11,8 @@
   "contributes": {
     "panels": [{ "id": "graph", "title": "Graph", "icon": "branch", "entry": "src/panel/index.html", "ui": "html" }],
     "customEditors": [{ "id": "diff", "title": "Diff", "extensions": [".orca-git-graph-diff"], "entry": "src/diff/index.html", "frame": "isolated" }],
+    "commands": [{ "id": "open", "title": "Open Git Graph" }],
+    "keybindings": [{ "command": "open", "key": "Mod+G" }],
     "events": [{ "on": "workspace.changed" }]
   },
   "capabilities": [

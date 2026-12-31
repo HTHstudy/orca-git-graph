@@ -19,6 +19,7 @@ Orca shows the permissions and asks. Needs Orca 1.4.300+, git and a local reposi
 | | |
 |---|---|
 | 행 클릭, `⏎` | 커밋 정보와 파일 펼치기 / open details |
+| `⌘G` | Graph 탭 열기 (Orca 설정의 단축키에서 변경) / open the Graph tab |
 | 파일 클릭 | Diff 탭에서 열기 (Unified / Split) |
 | 우클릭 | 커밋, 브랜치, 원격 브랜치, 태그, 스태시, Uncommitted Changes 메뉴 |
 | 라벨 더블클릭 | 브랜치 체크아웃 / check a branch out |

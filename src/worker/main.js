@@ -6,6 +6,7 @@ import { git, fail, Texts } from "./git.js";
 import { Repos } from "./repo.js";
 import { Watcher } from "./watch.js";
 import { Actions, validName } from "./actions.js";
+import { openPanel } from "./openpanel.js";
 import { ANCHOR, cleanDiffTarget, inWorkspace, loadDiff, writeAnchor } from "./difftab.js";
 
 /** A panel answers a result at once. Without an answer in this time it is closed, and Orca tells. */
@@ -32,6 +33,8 @@ export default function activate(orca) {
   });
   stop = () => watcher.stop();
   const on = (name, handler) => orca.panels.handle(name, (input) => handler(input ?? {}));
+
+  orca.commands.register("open", () => openPanel());
 
   on("text.read", ({ token, index }) => texts.read(token, index));
 
