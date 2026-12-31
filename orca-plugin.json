@@ -1,0 +1,22 @@
+{
+  "manifestVersion": 2,
+  "id": "git-graph",
+  "name": "Git Graph",
+  "version": "1.0.0",
+  "description": "Commit graph in the sidebar, with diffs in an editor tab and Git actions on right-click.",
+  "engines": { "orca": ">=1.4.300" },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker/main.js",
+  "contributes": {
+    "panels": [{ "id": "graph", "title": "Graph", "icon": "branch", "entry": "src/panel/index.html", "ui": "html" }],
+    "customEditors": [{ "id": "diff", "title": "Diff", "extensions": [".orca-git-graph-diff"], "entry": "src/diff/index.html", "frame": "isolated" }],
+    "events": [{ "on": "workspace.changed" }]
+  },
+  "capabilities": [
+    { "kind": "workspace:read" },
+    { "kind": "workspace:write" },
+    { "kind": "storage:own" },
+    { "kind": "notifications:show" }
+  ]
+}
